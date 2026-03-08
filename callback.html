@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpotMyBackup Callback</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <main class="container" style="padding-top: 40px;">
+    <section class="panel">
+      <h2>Signing you in…</h2>
+      <div id="status" class="status">Working…</div>
+    </section>
+  </main>
+
+  <script src="./assets/auth.js"></script>
+  <script>
+    (async function () {
+      const statusEl = document.getElementById('status');
+      function setStatus(msg) { statusEl.textContent = msg; }
+
+      try {
+        const url = new URL(window.location.href);
+        const code = url.searchParams.get('code');
+        const state = url.searchParams.get('state');
+        const error = url.searchParams.get('error');
+
+        if (error) throw new Error('Spotify authorization failed: ' + error);
+        if (!code) throw new Error('Missing "code" in callback URL.');
+        if (!state) throw new Error('Missing "state" in callback URL.');
+
+        setStatus('Exchanging code for token…');
+        await window.SMBAuth.handleCallback({ code, state });
+
+        setStatus('Done. Redirecting…');
+        window.location.replace('./index.html');
+      } catch (e) {
+        setStatus(String(e && e.message ? e.message : e));
+      }
+    })();
+  </script>
+</body>
+</html>

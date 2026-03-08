@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpotMyBackup (Modern)</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header__title">SpotMyBackup</div>
+      <div class="header__subtitle">Backup and restore Spotify playlists and Liked Songs (browser-only)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>1) Configure</h2>
+      <div class="grid">
+        <label class="field">
+          <div class="field__label">Spotify Client ID</div>
+          <input id="clientId" class="input" placeholder="Paste your Spotify Client ID" autocomplete="off" />
+        </label>
+        <label class="field">
+          <div class="field__label">Redirect URI</div>
+          <input id="redirectUri" class="input" placeholder="https://YOUR.github.io/REPO/callback.html" autocomplete="off" />
+          <div class="hint">Must be added in the Spotify Dashboard Redirect URIs.</div>
+        </label>
+      </div>
+      <div class="row">
+        <button id="btnSaveConfig" class="btn">Save config</button>
+        <button id="btnClearConfig" class="btn btn--secondary">Clear</button>
+      </div>
+      <div id="configStatus" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2) Login</h2>
+      <div class="grid">
+        <div>
+          <h3>Export account</h3>
+          <div class="row">
+            <button id="btnLoginExport" class="btn">Login for export</button>
+            <button id="btnLogoutExport" class="btn btn--secondary">Logout export</button>
+          </div>
+          <div id="exportIdentity" class="small"></div>
+        </div>
+        <div>
+          <h3>Import account</h3>
+          <div class="row">
+            <button id="btnLoginImport" class="btn">Login for import</button>
+            <button id="btnLogoutImport" class="btn btn--secondary">Logout import</button>
+          </div>
+          <div id="importIdentity" class="small"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3) Export</h2>
+      <div class="row">
+        <button id="btnExport" class="btn" disabled>Export to JSON</button>
+      </div>
+      <div id="exportStatus" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>4) Import</h2>
+      <div class="grid">
+        <label class="field">
+          <div class="field__label">Select JSON</div>
+          <input id="fileImport" class="input" type="file" accept="application/json" />
+        </label>
+        <div>
+          <div class="field__label">Import actions</div>
+          <div class="row">
+            <button id="btnDryRun" class="btn btn--secondary" disabled>Dry run (compare)</button>
+            <button id="btnImport" class="btn" disabled>Import now</button>
+          </div>
+          <div class="hint">Import will create playlists if missing and add missing tracks. It does not delete anything.</div>
+        </div>
+      </div>
+      <div id="importStatus" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Progress</h2>
+      <div class="progress">
+        <div class="progress__bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      <div id="progressText" class="small"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container small">
+      This is a static, browser-only app. No server stores your credentials.
+    </div>
+  </footer>
+
+  <script src="./assets/auth.js"></script>
+  <script src="./assets/spotify.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
